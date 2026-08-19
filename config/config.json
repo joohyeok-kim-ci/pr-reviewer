@@ -1,0 +1,12 @@
+{
+  "reviewer": "codex",
+  "model": "gpt-5.6-terra",
+  "review_on_reviewer_assigned": true,
+  "review_on_my_mention": true,
+  "review_on_reply_to_my_comment": true,
+  "allow_manual_review": true,
+  "manual_review_command": "@review",
+  "comment_on_approve": true,
+  "comment_warnings": false,
+  "inline_comments": true
+}

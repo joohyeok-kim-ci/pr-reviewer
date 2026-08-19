@@ -1,0 +1,19 @@
+services:
+  reviewer:
+    build: .
+    restart: unless-stopped
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    env_file: .env
+    environment:
+      HOME: /home/reviewer
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/service/data
+      - ./workspaces:/service/workspaces
+      - ./config:/service/config:ro
+      - ./.runtime/codex:/home/reviewer/.codex
+      - ./.runtime/claude:/home/reviewer/.claude
+      - ${HOME}/.netrc:/home/reviewer/.netrc:ro
+    security_opt:
+      - no-new-privileges:true
